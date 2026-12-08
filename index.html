@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Video Downloader</title>
+<meta name="description" content="Download videos from supported links you own or have permission to save.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="nav">
+  <a class="logo" href="#top" aria-label="Video Downloader">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M12 7v7m0 0-3-3m3 3 3-3M8 17h8"/></svg>
+    Video Downloader
+  </a>
+  <nav class="links">
+    <a href="#how" data-i18n="nav_how">How it works</a>
+    <a href="#faq" data-i18n="nav_faq">FAQ</a>
+    <a href="#contact" data-i18n="nav_contact">Contact</a>
+  </nav>
+  <div class="tools">
+    <button id="langBtn" class="chip" type="button" aria-label="Language">العربية</button>
+    <button id="themeBtn" class="chip" type="button" aria-label="Theme">☾</button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <h1 data-i18n="h1">Download Videos Easily</h1>
+    <p class="sub" data-i18n="sub">Paste a link from YouTube, TikTok, Instagram or Facebook, preview it, and pick a format. For content you own or have permission to save.</p>
+
+    <form id="form" class="box" novalidate>
+      <div class="row">
+        <select id="platform" aria-label="Platform">
+          <option value="auto" data-i18n="auto">Auto-detect</option>
+          <option value="youtube">YouTube</option>
+          <option value="tiktok">TikTok</option>
+          <option value="instagram">Instagram</option>
+          <option value="facebook">Facebook</option>
+        </select>
+        <input id="url" type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://" data-i18n-ph="ph" aria-label="Video URL">
+        <button id="pasteBtn" class="ghost" type="button" data-i18n="paste">Paste</button>
+        <button id="goBtn" class="primary" type="submit" data-i18n="download">Download</button>
+      </div>
+      <div class="badges" id="badges">
+        <span data-p="youtube"><svg viewBox="0 0 24 24"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1c.4-1.600.5-3.200.5-4.800s-.1-3.200-.5-4.800ZM9.800 15.100V8.900L15.200 12Z"/></svg>YouTube</span>
+        <span data-p="tiktok"><svg viewBox="0 0 24 24"><path d="M16.600 3a5 5 0 0 0 4 4.400v3.300a8 8 0 0 1-4-1.200v6.100a6 6 0 1 1-6-6h.8v3.400a2.700 2.700 0 1 0 1.900 2.600V3Z"/></svg>TikTok</span>
+        <span data-p="instagram"><svg viewBox="0 0 24 24"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5Zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3Zm5 3.500a4.500 4.500 0 1 1 0 9 4.500 4.500 0 0 1 0-9Zm0 2a2.500 2.500 0 1 0 0 5 2.500 2.500 0 0 0 0-5Zm5.200-3.200a1 1 0 1 1 0 2 1 1 0 0 1 0-2Z"/></svg>Instagram</span>
+        <span data-p="facebook"><svg viewBox="0 0 24 24"><path d="M13.500 22v-8.200h2.800l.5-3.300h-3.300V8.400c0-.9.400-1.700 1.800-1.700h1.600V3.800S15.600 3.500 14.300 3.500c-2.700 0-4.300 1.600-4.300 4.500v2.500H7.200v3.300H10V22Z"/></svg>Facebook</span>
+      </div>
+      <p id="msg" class="msg" role="status" aria-live="polite" hidden></p>
+      <div id="progress" class="progress" hidden><div class="bar"><i id="bar"></i></div><span id="pct">0%</span></div>
+    </form>
+
+    <article id="result" class="result" hidden>
+      <img id="thumb" alt="" width="320" height="180">
+      <div class="meta">
+        <h2 id="title"></h2>
+        <p id="author" class="muted"></p>
+        <div id="formats" class="formats"></div>
+      </div>
+    </article>
+    <p class="legal" data-i18n="legal">Only download content you own, that is in the public domain, or that you have permission to save. You are responsible for following each platform’s terms.</p>
+  </section>
+
+  <section id="about" class="sec">
+    <h2 data-i18n="about_t">About Us</h2>
+    <p data-i18n="about_p">Video Downloader is a simple tool that sends your link to an authorized service and returns only the download options that service allows. We don’t bypass protections, DRM or access restrictions, and you never need an account.</p>
+  </section>
+
+  <section id="how" class="sec">
+    <h2 data-i18n="how_t">How it works</h2>
+    <ol class="steps">
+      <li><b data-i18n="s1_t">Paste the link</b><span data-i18n="s1_p">We check it and detect the platform.</span></li>
+      <li><b data-i18n="s2_t">Preview</b><span data-i18n="s2_p">Title and thumbnail appear when the platform provides them.</span></li>
+      <li><b data-i18n="s3_t">Choose a format</b><span data-i18n="s3_p">Only the formats the service is allowed to offer are listed.</span></li>
+    </ol>
+  </section>
+
+  <section id="faq" class="sec">
+    <h2 data-i18n="faq_t">FAQ</h2>
+    <details><summary data-i18n="q1">Why do I see “no download options”?</summary><p data-i18n="a1">The platform or the licensed service doesn’t allow saving that video, it’s private, or no download service is configured on this server.</p></details>
+    <details><summary data-i18n="q2">Do I need an account?</summary><p data-i18n="a2">No. Allowed downloads work without signing in.</p></details>
+    <details><summary data-i18n="q3">Can I download any video?</summary><p data-i18n="a3">No. Only content you own or have permission to save, and never protected (DRM) or private content.</p></details>
+  </section>
+
+  <section id="privacy" class="sec">
+    <h2 data-i18n="priv_t">Privacy Policy</h2>
+    <p data-i18n="priv_p">We process the link you submit only to return its preview and download options. We don’t require accounts and don’t sell data. Server logs (IP, time, error codes) are kept briefly for security and abuse prevention.</p>
+  </section>
+
+  <section id="terms" class="sec">
+    <h2 data-i18n="terms_t">Terms of Service</h2>
+    <p data-i18n="terms_p">By using this site you confirm you have the rights or permission to download the content and that you will follow the terms of the source platform and applicable copyright law. Abuse, automated flooding and attempts to bypass protections are prohibited.</p>
+  </section>
+
+  <section id="contact" class="sec">
+    <h2 data-i18n="contact_t">Contact Us</h2>
+    <form id="contactForm" class="contact" novalidate>
+      <input id="cName" type="text" maxlength="80" data-i18n-ph="c_name" placeholder="Name" aria-label="Name" required>
+      <input id="cMail" type="email" maxlength="120" placeholder="Email" aria-label="Email" required>
+      <textarea id="cText" rows="4" maxlength="1500" data-i18n-ph="c_msg" placeholder="Message" aria-label="Message" required></textarea>
+      <button class="primary" type="submit" data-i18n="send">Send message</button>
+      <p id="cMsg" class="msg" role="status" hidden></p>
+    </form>
+  </section>
+</main>
+<footer><span>© <span id="yr"></span> Video Downloader</span></footer>
+<script src="script.js"></script>
+</body>
+</html>
